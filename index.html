@@ -64,7 +64,7 @@ h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.05}
 <div class="cta"><a class="btn" href="mailto:anshadmuhd51@gmail.com">Email me →</a><a class="btn ghost" href="https://wa.me/971542985422">WhatsApp</a></div>
 <div class="ticks"><span>Available to join immediately</span><span>English · Malayalam</span></div>
 </div>
-<div class="photo rv"><img src="media/anshad.jpg" alt="Muhammed Anshad leaning on a black car among palm trees" width="1000" height="1250"><span class="chip">Photographer · 5+ years</span></div>
+<div class="photo rv"><img src="anshad.jpg" alt="Muhammed Anshad leaning on a black car among palm trees" width="1000" height="1250"><span class="chip">Photographer · 5+ years</span></div>
 </div></section>
 
 <style>
@@ -261,19 +261,19 @@ const reels=[
 const cats=['All',...new Set(reels.map(r=>r.cat))];
 let cur='All';
 const drawFilters=()=>{$('filters').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}<i>${c==='All'?reels.length:reels.filter(r=>r.cat===c).length}</i></button>`).join('')};
-const drawReels=()=>{$('reels').innerHTML=reels.filter(r=>cur==='All'||r.cat===cur).map(r=>`<button class="reel" type="button" data-v="${r.f}" aria-label="Play ${r.t}"><div class="th"><img src="media/${r.f}.jpg" alt="" loading="lazy"><span class="pl">▶</span>${r.land?'<span class="badge">16:9</span>':''}</div><b>${r.t}</b><span class="c">${r.c}</span></button>`).join('')};
+const drawReels=()=>{$('reels').innerHTML=reels.filter(r=>cur==='All'||r.cat===cur).map(r=>`<button class="reel" type="button" data-v="${r.f}" aria-label="Play ${r.t}"><div class="th"><img src="${r.f}.jpg" alt="" loading="lazy"><span class="pl">▶</span>${r.land?'<span class="badge">16:9</span>':''}</div><b>${r.t}</b><span class="c">${r.c}</span></button>`).join('')};
 drawFilters();drawReels();
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawFilters();drawReels()});
 
 const posters=[['poster-jaaas-eid','Eid Mubarak · Jaaas Glass & Plywood'],['poster-palm-springs','Palm Springs Phase 2 · Castilion Estates'],['poster-icloud-mens-day',"Men's Day · iCloud Mobiles"],['poster-icloud-eid','Eid Mubarak · iCloud Mobiles']];
-$('posters').innerHTML=posters.map(p=>`<div><button class="poster" type="button" data-i="${p[0]}" aria-label="View ${esc(p[1])}"><img src="media/${p[0]}.jpg" alt="${esc(p[1])} poster" loading="lazy"></button><p class="pcap">${esc(p[1])}</p></div>`).join('');
+$('posters').innerHTML=posters.map(p=>`<div><button class="poster" type="button" data-i="${p[0]}" aria-label="View ${esc(p[1])}"><img src="${p[0]}.jpg" alt="${esc(p[1])} poster" loading="lazy"></button><p class="pcap">${esc(p[1])}</p></div>`).join('');
 
 const pages=[
  {n:'Olive Weddings Photography',w:'Wedding photography · Calicut, Kerala',f:'5,099',h:'olive_weddings',img:'olive'},
  {n:'Yathra Premikal',w:'Travel page · Kerala',f:'10.4K',h:'yathraapremikal',img:'yathra',note:'The original account I co-managed reached about 700K followers before it was taken down. This is the new page.'},
  {n:'Riya Fashion Store',w:'Fashion retail · Malappuram, Kerala',f:'4,788',h:'riyafashion.ard',img:'riya'}
 ];
-$('pages').innerHTML=pages.map(p=>`<div class="page rv"><a class="shot" href="https://www.instagram.com/${p.h}/" target="_blank" rel="noreferrer" aria-label="Open ${p.n} on Instagram"><img src="media/ig-${p.img}.jpg" alt="${p.n} Instagram profile" loading="lazy"><span class="go">Open on Instagram ↗</span></a><div class="pi"><div><h4>${p.n}</h4><span class="where">${p.w}</span></div><span class="fol">${p.f} followers</span></div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="h" href="https://www.instagram.com/${p.h}/" target="_blank" rel="noreferrer">@${p.h} ↗</a></div>`).join('');
+$('pages').innerHTML=pages.map(p=>`<div class="page rv"><a class="shot" href="https://www.instagram.com/${p.h}/" target="_blank" rel="noreferrer" aria-label="Open ${p.n} on Instagram"><img src="ig-${p.img}.jpg" alt="${p.n} Instagram profile" loading="lazy"><span class="go">Open on Instagram ↗</span></a><div class="pi"><div><h4>${p.n}</h4><span class="where">${p.w}</span></div><span class="fol">${p.f} followers</span></div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="h" href="https://www.instagram.com/${p.h}/" target="_blank" rel="noreferrer">@${p.h} ↗</a></div>`).join('');
 
 const jobs=[
  ['Jul 2026 — Oct 2026','MobaDigiHub','Digital Marketing Intern','Calicut, Kerala',['Managed and optimised 10+ Meta ad campaigns across automotive, F&B, e-commerce and retail, generating 500+ leads','Reduced cost per lead with audience segmentation, A/B creative testing and budget reallocation','Created and scheduled SEO content, and ran market and competitor research','Reviewed results daily and adjusted targeting and budgets to keep lead quality high']],
@@ -306,8 +306,8 @@ $('edu').innerHTML=edu.map(e=>`<div class="edu rv"><span class="d">${e[0]}</span
 const lb=$('lb'),body=$('lbBody');let last=null;
 const open=html=>{last=document.activeElement;body.innerHTML=html;lb.classList.add('open');$('lbx').focus();const v=body.querySelector('video');if(v)v.play().catch(()=>{})};
 const close=()=>{body.innerHTML='';lb.classList.remove('open');last&&last.focus()};
-$('reels').addEventListener('click',e=>{const b=e.target.closest('.reel');if(b)open(`<video src="media/${b.dataset.v}.mp4" poster="media/${b.dataset.v}.jpg" controls playsinline></video>`)});
-$('posters').addEventListener('click',e=>{const b=e.target.closest('.poster');if(b)open(`<img src="media/${b.dataset.i}.jpg" alt="">`)});
+$('reels').addEventListener('click',e=>{const b=e.target.closest('.reel');if(b)open(`<video src="${b.dataset.v}.mp4" poster="${b.dataset.v}.jpg" controls playsinline></video>`)});
+$('posters').addEventListener('click',e=>{const b=e.target.closest('.poster');if(b)open(`<img src="${b.dataset.i}.jpg" alt="">`)});
 $('lbx').addEventListener('click',close);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
